@@ -9,7 +9,7 @@ class Taklif(models.Model):
     ]
 
     ism = models.CharField(max_length=200)
-    guruh = models.CharField(max_length=)
+    guruh = models.CharField(max_length=40)
     kategoriya = models.CharField(max_length=20, choices=KATEGORIYALAR, default='talim')
     matn = models.TextField()
     likes = models.PositiveIntegerField(default=0)
