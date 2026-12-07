@@ -8,7 +8,7 @@ class Taklif(models.Model):
         ('boshqa', '💡 Boshqa taklif'),
     ]
 
-    ism = models.CharField(max_length=150)
+    ism = models.CharField(max_length=200)
     guruh = models.CharField(max_length=40)
     kategoriya = models.CharField(max_length=20, choices=KATEGORIYALAR, default='talim')
     matn = models.TextField()
