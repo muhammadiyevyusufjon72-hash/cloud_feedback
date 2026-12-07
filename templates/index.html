@@ -1,0 +1,25 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>ISFT Cloud Portal</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>ISFT Cloud — Talabalar Takliflar Portali</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="ism" placeholder="Ismingiz" required>
+            <input type="text" name="guruh" placeholder="Guruhingiz (25-SATT-01)" required>
+            <textarea name="matn" placeholder="Taklifingizni yozing..." required></textarea>
+            <button type="submit">Bulutga yuborish</button>
+        </form>
+        <h2>So‘nggi takliflar:</h2>
+        {% for item in takliflar %}
+            <div class="card"><strong>{{ item.ism }}</strong> ({{ item.guruh }})<p>{{ item.matn }}</p></div>
+        {% empty %}<p>Hozircha takliflar yo‘q.</p>{% endfor %}
+    </div>
+</body>
+</html>
