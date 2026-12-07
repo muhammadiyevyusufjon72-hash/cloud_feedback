@@ -3,23 +3,102 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <title>ISFT Cloud Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISFT Cloud Portal — Talabalar Ovozi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-    <div class="container">
-        <h1>ISFT Cloud — Talabalar Takliflar Portali</h1>
-        <form method="POST">
-            {% csrf_token %}
-            <input type="text" name="ism" placeholder="Ismingiz" required>
-            <input type="text" name="guruh" placeholder="Guruhingiz (25-SATT-01)" required>
-            <textarea name="matn" placeholder="Taklifingizni yozing..." required></textarea>
-            <button type="submit">Bulutga yuborish</button>
-        </form>
-        <h2>So‘nggi takliflar:</h2>
-        {% for item in takliflar %}
-            <div class="card"><strong>{{ item.ism }}</strong> ({{ item.guruh }})<p>{{ item.matn }}</p></div>
-        {% empty %}<p>Hozircha takliflar yo‘q.</p>{% endfor %}
+    <div class="bg-glow"></div>
+    <div class="wrapper">
+        <header class="hero">
+            <div class="badge">☁️ ISFT Cloud Computing Platform</div>
+            <h1>Talabalar <span>Takliflar</span> Portali</h1>
+            <p>G‘oyangizni bulutga yuboring, kursdoshlaringiz takliflarini qo‘llab-quvvatlang!</p>
+            <div class="stats">
+                <div class="stat-box">
+                    <strong>{{ jami_takliflar }}</strong>
+                    <span>Jami takliflar</span>
+                </div>
+                <div class="stat-box">
+                    <strong>{{ jami_ovozlar }}</strong>
+                    <span>Qo‘llab-quvvatlashlar</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <section class="form-card">
+                <h2>✨ Yangi taklif qoldirish</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <label>Ism va familiyangiz</label>
+                        <input type="text" name="ism" placeholder="Masalan: Yusufjon Muhammadiyev" required>
+                    </div>
+                    <div class="row">
+                        <div class="input-group">
+                            <label>Guruhingiz</label>
+                            <input type="text" name="guruh" placeholder="25-SATT-01" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Yo‘nalish</label>
+                            <select name="kategoriya">
+                                <option value="talim">📚 O‘quv jarayoni</option>
+                                <option value="it">💻 IT va Texnologiya</option>
+                                <option value="tadbir">🎉 Tadbirlar va Klublar</option>
+                                <option value="boshqa">💡 Boshqa taklif</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Taklif mazmuni</label>
+                        <textarea name="matn" rows="4" placeholder="Fikr va takliflaringizni batafsil yozing..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">🚀 Bulutga yuborish</button>
+                </form>
+            </section>
+
+            <section class="feed-section">
+                <div class="feed-header">
+                    <h2>🔥 So‘nggi takliflar</h2>
+                    <div class="filters">
+                        <a href="?kat=barchasi" class="filter-btn {% if tanlangan_kat == 'barchasi' %}active{% endif %}">Barchasi</a>
+                        <a href="?kat=talim" class="filter-btn {% if tanlangan_kat == 'talim' %}active{% endif %}">📚 Ta’lim</a>
+                        <a href="?kat=it" class="filter-btn {% if tanlangan_kat == 'it' %}active{% endif %}">💻 IT</a>
+                        <a href="?kat=tadbir" class="filter-btn {% if tanlangan_kat == 'tadbir' %}active{% endif %}">🎉 Tadbir</a>
+                    </div>
+                </div>
+
+                <div class="cards-list">
+                    {% for item in takliflar %}
+                        <div class="card">
+                            <div class="card-top">
+                                <div class="author">
+                                    <div class="avatar">{{ item.ism|slice:":1"|upper }}</div>
+                                    <div>
+                                        <strong>{{ item.ism }}</strong>
+                                        <span class="group-tag">{{ item.guruh }}</span>
+                                    </div>
+                                </div>
+                                <span class="cat-badge">{{ item.get_kategoriya_display }}</span>
+                            </div>
+                            <p class="card-text">{{ item.matn }}</p>
+                            <div class="card-bottom">
+                                <span class="time">🕒 {{ item.yaratilgan_vaqt|timesince }} oldin</span>
+                                <a href="{% url 'like_bosish' item.pk %}" class="like-btn">
+                                    ❤️ Qo‘llab-quvvatlash <span>{{ item.likes }}</span>
+                                </a>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="empty-state">
+                            <p>Hozircha bu bo‘limda takliflar yo‘q. Birinchi bo‘lib o‘z g‘oyangizni yozing!</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
     </div>
 </body>
 </html>
